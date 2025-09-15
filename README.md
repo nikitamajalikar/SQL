@@ -49,6 +49,31 @@ This repository contains multiple **sample SQL databases** that I used for pract
 ---
 
 ## 🚀 How to Use  
-1. Clone this repository:  
+**1. Clone this repository:**  
    ```bash
    git clone https://github.com/your-username/sql-sample-databases.git
+
+2. Import any .sql file into MySQL (Workbench or CLI)
+
+    mysql -u root -p < invoicing_sample.sql
+    mysql -u root -p < store_sample.sql
+    mysql -u root -p < hr_sample.sql
+    mysql -u root -p < inventory_sample.sql
+
+  
+3. Example Queries
+      1. Top 5 Customers by Revenue (Invoicing DB)
+      SELECT c.name, SUM(i.invoice_total) AS total_revenue
+      FROM clients c
+      JOIN invoices i ON c.client_id = i.client_id
+      GROUP BY c.name
+      ORDER BY total_revenue DESC
+      LIMIT 5;
+
+      2. Orders by Status (Store DB)
+      SELECT s.name AS status, COUNT(*) AS order_count
+      FROM orders o
+      JOIN order_statuses s ON o.status = s.order_status_id
+      GROUP BY s.name;
+
+   
